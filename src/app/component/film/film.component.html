@@ -1,0 +1,31 @@
+
+<div class="contenitore">
+<app-navigation></app-navigation>
+<div class="img">
+<h1>Film in catalogo</h1>
+
+<div class="d-flex">
+  <input type="text" placeholder="Cerca per Titolo o Genere" id="id" [(ngModel)]="id">
+  <button (click)="ngOnInit()">Cerca</button>
+</div>
+
+<table id="articoli" border="1">
+  <caption class="due" >Aggiungi <a routerLink ="/newFilm">qui</a> un nuovo Film </caption>
+
+  <thead>
+    <tr>
+      <th>Titolo</th>
+      <th>Anno</th>
+      <th>Genere</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let varFilm of films">
+      <td>{{varFilm.titolo}}</td>
+      <td>{{varFilm.anno}}</td>
+      <td>{{varFilm.genereDescrizione}}</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+</div>

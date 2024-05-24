@@ -1,0 +1,88 @@
+/* Stile per centrare la tabella */
+
+.contenitore{
+   position: absolute;
+   height: 120vb;
+   width: 198vb;
+}
+
+
+
+#articoli {
+  margin: 0 auto; /* Centra orizzontalmente */
+  width: 80%; /* Imposta una larghezza massima */
+  border-collapse: collapse; /* Unisce i bordi delle celle */
+  border: 1px solid #231e1e;
+}
+
+/* Stile per il titolo della tabella */
+#articoli caption {
+  font-size: 1.2em;
+  font-weight: bolder;
+  text-align: center;
+  padding: 10px;
+
+}
+
+/* Stile per l'intestazione delle colonne */
+#articoli th {
+  background-color: #f2f2f2; /* Colore di sfondo */
+  padding: 8px; /* Spaziatura interna */
+  text-align: left; /* Allineamento del testo */
+}
+
+/* Stile per le celle della tabella */
+#articoli td {
+  padding: 8px;
+}
+
+/* Stile per le righe dispari della tabella */
+#articoli tr:nth-child(odd) {
+  background-color: #c4b9b9; /* Colore di sfondo alternato */
+}
+
+/* Stile per le righe pari della tabella */
+#articoli tr:nth-child(even) {
+  background-color: #ffffff; /* Colore di sfondo alternato */
+}
+h1 {
+  text-align: center;
+}
+
+/* Stile per il form di ricerca */
+.d-flex {
+  text-align: center;
+  margin-top: 20px; /* Aggiunge uno spazio sopra il form */
+  margin-left: 40%;
+}
+
+.d-flex input[type="text"] {
+  padding: 8px; /* Spaziatura interna */
+  border-radius: 5px; /* Bordi arrotondati */
+  border: 1px solid #ccc; /* Colore del bordo */
+  font-size: 16px; /* Dimensione del carattere */
+}
+
+.d-flex button {
+  padding: 8px 16px; /* Spaziatura interna */
+  border-radius: 5px; /* Bordi arrotondati */
+  background-color: #007bff; /* Colore di sfondo */
+  color: #fff; /* Colore del testo */
+  border: none; /* Rimuove il bordo */
+  font-size: 16px; /* Dimensione del carattere */
+  cursor: pointer; /* Cambia il cursore al passaggio del mouse */
+}
+
+.d-flex button:hover {
+  background-color: #0056b3; /* Cambia il colore di sfondo al passaggio del mouse */
+}
+.img{
+  background-image: url("/assets/images/tenor.gif");
+  background-size: cover;
+  background-position: center;
+  height: max-content;
+  height: 100%;
+}
+.due{
+color: #f6f4f4;
+}

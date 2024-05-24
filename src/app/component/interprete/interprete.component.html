@@ -1,0 +1,27 @@
+<app-navigation></app-navigation>
+<div class="img">
+
+
+<h1>interprete in Catalogo</h1>
+
+<div class="d-flex">
+  <input type="text" placeholder="Cerca per Nominativo" id="id" [(ngModel)]="id">
+  <button (click)="ngOnInit()">Cerca</button>
+</div>
+
+<table id="interprete" border="1">
+  <caption>Aggiung  <a routerLink ="/newInterprete">qui</a> un nuovo attore</caption>
+  <thead>
+    <tr>
+       <th>nome</th>
+       <th>cognome</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let varInterprete of interpreti">
+         <td>{{ varInterprete.nome }}</td>
+         <td>{{ varInterprete.cognome }}</td>
+    </tr>
+  </tbody>
+</table>
+</div>

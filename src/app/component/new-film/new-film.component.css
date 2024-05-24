@@ -1,0 +1,64 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px;
+}
+section{
+  background-image:  url('/assets/images/band.webp');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  width: 197vh;
+  height: 90vh;
+}
+
+/* Stilizza gli input e i select */
+input, select {
+  width: 20%; /* Adatta la larghezza a tuo piacimento */
+ margin-left: 40%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Stilizza il bottone */
+button {
+  width: 20%; /* Adatta la larghezza a tuo piacimento */
+  padding: 10px;
+  margin-top: 20px;
+  margin-left: 40%;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #45a049;
+}
+
+/* Per centrare verticalmente l'intera pagina */
+body, html {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h2 {
+  text-align: center;
+}
+.due{
+  color: rgb(247, 255, 15);
+  text-align: center;
+  text-decoration: double;
+  font-size: 30px;
+  font-family: Arial, Helvetica, sans-serif;
+}

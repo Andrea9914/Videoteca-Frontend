@@ -1,0 +1,26 @@
+.container {
+  text-align: center;
+  margin-top: 60px;
+}
+/* Stile per il pulsante */
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+input{
+  border-radius: 5%;
+}
+.img{
+  background-image: url("/assets/images/iene.jpg");
+  background-repeat: no-repeat;
+  background-size: contain ;
+  height: 80vh;
+  margin-left: 20%;
+}
+h2{
+  text-align: center;
+}

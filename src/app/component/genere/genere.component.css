@@ -1,0 +1,67 @@
+.uno{
+  background-image: url("/assets/images/sfondo.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: absolute;
+  margin-top: 0%;
+}
+
+.container {
+  margin-top: 1px;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 2px 2px 12px #aaa;
+  transition: transform 1.3s;
+  height: 200px; /* Altezza della card */
+  color: white; /* Colore del testo */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card-body {
+  height: 180px;
+  background-color: rgba(0, 0, 0, 0.5); /* Sfondo semitrasparente per il testo */
+  padding: 10px;
+
+}
+.card-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+
+
+}
+.d-flex {
+  text-align: center;
+
+margin-left: 40%;
+}
+
+.d-flex input[type="text"] {
+  padding: 8px; /* Spaziatura interna */
+  border-radius: 5px; /* Bordi arrotondati */
+  border: 1px solid #ccc; /* Colore del bordo */
+  font-size: 16px; /* Dimensione del carattere */
+}
+
+.d-flex button {
+  padding: 8px 16px; /* Spaziatura interna */
+  border-radius: 5px; /* Bordi arrotondati */
+  background-color: #007bff; /* Colore di sfondo */
+  color: #fff; /* Colore del testo */
+  border: none; /* Rimuove il bordo */
+  font-size: 16px; /* Dimensione del carattere */
+  cursor: pointer; /* Cambia il cursore al passaggio del mouse */
+}
+
+.d-flex button:hover {
+  background-color: #0056b3; /* Cambia il colore di sfondo al passaggio del mouse */
+}

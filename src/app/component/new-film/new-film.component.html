@@ -1,0 +1,21 @@
+<app-navigation></app-navigation>
+<section>
+  <div>
+    <h2>Seleziona un interprete:</h2>
+    <select [(ngModel)]="selectedInterprete">
+      <option *ngFor="let interprete of interpreti" [value]="interprete.id">{{interprete.nome}}{{interprete.cognome}}</option>
+    </select>
+  </div>
+  <div>
+    <h2>Seleziona un Genere:</h2>
+    <select [(ngModel)]="selectedGenere">
+      <option *ngFor="let Genere of generi" [value]="Genere.id">{{Genere.descrizione}}</option>
+    </select>
+    <h2>Insersci Titolo:</h2>
+    <input type="text" placeholder="Inserisci Titolo " id="Titolo" [(ngModel)]="Titolo">
+    <h2>Insersci Anno:</h2>
+    <input type="text" placeholder="Inserisci Anno di uscita" id="Anno" [(ngModel)]="Anno">
+  </div>
+  <div class="due">{{messaggio}}</div>
+  <button (click)="passaSelezioni()">Passa Selezioni</button>
+  </section>

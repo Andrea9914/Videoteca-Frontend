@@ -1,0 +1,18 @@
+<app-navigation></app-navigation>
+<div class="uno">
+<div class="container">
+  <h2>Aggiungi Interprete</h2>
+  <!-- Form con due campi di input di testo e un pulsante -->
+  <form id="contact-form">
+      <div>
+
+          <input type="text" id="Nome" [(ngModel)]="Nome" name="Nome"  placeholder="Inserisci Nome">
+      </div>
+      <div>
+
+          <input type="text" id="Cognome" [(ngModel)]="Congome" name="Cognome"  placeholder="Inserisci Cognome">
+      </div>
+      <button type="submit" (click)="nuovo()">Invia</button>
+  </form>
+</div>
+</div>

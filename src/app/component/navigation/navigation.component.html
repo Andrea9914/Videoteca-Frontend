@@ -1,0 +1,61 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">AlphaVideoteca</a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item active">
+          <a class="nav-link" routerLink="/welcome/:userId"><span class="oi oi-home" tittle="home" aria-hidden="true"  ></span>
+            Home
+
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" title="Film" href="#" routerLink="/film">Film</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" title="Generi" href="#" routerLink="/genere">Generi</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" title="Interpreti" href="#" routerLink="/interprete">Attori</a>
+        </li>
+
+      </ul>
+      <!-- <form class="d-flex">
+        <input
+          class="form-control me-2"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-success" type="submit">Cerca</button>
+      </form> -->
+      <div class="btn-group">
+        <button
+
+          type="button"
+          class="btn btn-default dropdown-toggle thumbnail dduser"
+          data-bs-toggle="dropdown"
+          aria-expanded="false"
+        >
+        </button>
+        <ul class="dropdown-menu">
+          <li><a class="dropdown-item" href="#" routerLink="/login">Accedi</a></li>
+          <li><a class="dropdown-item" href="#">Registrati</a></li>
+          <li><a class="dropdown-item"*ngIf= "BasicAuth.isLogged()" routerLink="" >Logout
+            {{BasicAuth.loggedUser()}}</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

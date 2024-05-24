@@ -1,0 +1,18 @@
+<app-navigation></app-navigation>
+<div class="uno">
+<div>
+  <h2>Seleziona un film:</h2>
+  <select [(ngModel)]="selectedFilm">
+    <option *ngFor="let film of films" [value]="film.id">{{film.titolo}}</option>
+  </select>
+</div>
+
+<div>
+  <h2>Seleziona un interprete:</h2>
+  <select [(ngModel)]="selectedInterprete">
+    <option *ngFor="let interprete of interpreti" [value]="interprete.id">{{interprete.nome}}{{interprete.cognome}}</option>
+  </select>
+</div>
+<div class="due">{{messaggio}}</div>
+<button (click)="passaSelezioni()">Passa Selezioni</button>
+</div>
