@@ -1,18 +1,22 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent implements OnInit {
 
-  titolo: string = "Accesso & Autenticazione";
-  sottotitolo: string = "Procedi inserendo la userid e la password";
+  constructor(private router: Router) {}
 
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-
+  goToLogin() {
+    this.router.navigate(['/login']);
   }
 
+  goToRegister() {
+    this.router.navigate(['/register']);
+  }
 }

@@ -6,7 +6,7 @@ export class Film {
   public id?: number;
   public titolo?: string;
   public anno?: string;
-  public genereDescrizione?: string;
+  public genereId?: string;
 }
 
 @Component({

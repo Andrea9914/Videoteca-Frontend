@@ -1,12 +1,77 @@
-.img{
-
-background-image: url("/assets/images/tre.uomini.webp");
+/* SFONDO */
+.home-container {
   width: 100%;
-  height: 95%;
+  height: 100vh;
+  background-image: url("/assets/images/tre.uomini.webp");
   background-size: cover;
-  overflow: hidden;
+  background-position: center;
+  position: relative;
+}
+
+/* OVERLAY SEMI TRASPARENTE PER LE SCRITTE */
+.overlay {
   position: absolute;
-  top: 1px;
+  top: 0;
   left: 0;
-  z-index: 1;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45); /* scurisce per migliorare la leggibilità */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* TESTI */
+.welcome {
+  color: white;
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: 2px 2px 6px black;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #f0f0f0;
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 4px black;
+}
+
+/* BOTTONI */
+.buttons {
+  display: flex;
+  gap: 20px;
+}
+
+.btn {
+  font-size: 1.2rem;
+  padding: 12px 28px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+/* BOTTONE LOGIN */
+.login-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.login-btn:hover {
+  background-color: #0056b3;
+}
+
+/* BOTTONE REGISTRAZIONE */
+.register-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.register-btn:hover {
+  background-color: #1f7a34;
 }

@@ -22,8 +22,15 @@ export class GeneriService {
 
     return this.http.get<Genere[]>(`${this.generiUrl}/descrizione?descrizione=${id}`)
   }
-  public newGenere(descrizione: string): Observable<Genere[]>{
-    const headers = new HttpHeaders().set('Content-Type', 'application/json');
-    return this.http.post<Genere[]>(`${this.generiUrl}/nuovo?Nome=${descrizione}`, { headers })
-  }
+  //public newGenere(descrizione: string): Observable<Genere[]>{
+    //const headers = new HttpHeaders().set('Content-Type', 'application/json');
+    //return this.http.post<Genere[]>(`${this.generiUrl}/nuovo?Nome=${descrizione}`, { headers })
+  //}
+  public newGenere(descrizione: string) {
+  return this.http.post(
+    `${this.generiUrl}/nuovo`,
+    { descrizione },
+    { responseType: 'text' as 'json' }
+  );
+}
 }

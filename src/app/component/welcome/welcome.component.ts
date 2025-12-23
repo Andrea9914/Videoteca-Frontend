@@ -9,18 +9,18 @@ import { ActivatedRoute } from '@angular/router';
 export class WelcomeComponent implements OnInit {
 
   messaggio = "Ciao sono il componente welcome";
-saluti: any;
+  saluti: any;
 
-utente = "";
+  utente = "";
 
-titolo: string = "Benvenuti in Alpha Videoteca";
-sottotitolo: string = "Tantissimi film da vedere e scaricare";
+  titolo: string = "Benvenuti in Alpha Videoteca";
+  sottotitolo: string = "Tantissimi film da vedere e scaricare";
 
   constructor(private route : ActivatedRoute){}
 
-  ngOnInit(): void {
+   ngOnInit(): void {
     this.utente = this.route.snapshot.params["userId"];
     console.log(this.messaggio);
-  }
+   }
 
 }

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AuthorizationServiceService } from '../../services/authorization-service.service';
+//import { AuthorizationServiceService } from '../../services/authorization-service.service';
 
 @Component({
   selector: 'app-navigation',
@@ -9,6 +9,6 @@ import { AuthorizationServiceService } from '../../services/authorization-servic
 export class NavigationComponent {
 
 
-  constructor(public BasicAuth: AuthorizationServiceService) { }
+ // constructor(public BasicAuth: AuthorizationServiceService) { }
 
 }

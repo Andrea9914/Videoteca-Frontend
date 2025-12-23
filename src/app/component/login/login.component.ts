@@ -1,38 +1,45 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthorizationServiceService } from '../../services/authorization-service.service';
+import { AuthService } from '../../services/authorization-service.service';
 
 @Component({
   selector: 'app-login',
-  templateUrl:'./login.component.html',
-  styleUrls:['./login.component.css']
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css']
 })
+export class LoginComponent {
 
-export class LoginComponent implements OnInit {
+  userId = '';
+  password = '';
+  autenticato = true;
+  errorMsg = '';
+  titolo = 'Accesso & Registrazione';
+  sottotitolo = 'Procedi inserendo nome e password';
 
-  userId = "";
-  password = "";
-  autenticato = false;
-  errorMsg = "Spiacente , la user o la password non sono corretti.";
+  constructor(private auth: AuthService, private router: Router) {}
 
-  titolo: string = "Accesso & Autenticazione";
- sottotitolo: string = "Procedi inserendo la userid e la password";
-
-  constructor(private route : Router, private BasicAuth: AuthorizationServiceService ) { }
-
-  ngOnInit(): void {
-  }
   gestAut() {
+    this.errorMsg = '';
+    this.autenticato = true;
 
-    console.log("UserID:", this.userId);
+    this.auth.autentica(this.userId, this.password).subscribe({
+      next: (response: any) => {
+        console.log('Login riuscito', response);
+        this.auth.salvaToken(response.token);
+        this.router.navigate(['welcome', this.userId]);
+      },
+      error: (err) => {
+        console.error('Login fallito', err);
+        this.autenticato = false;
 
-
-    if(this.BasicAuth.autentica(  this.userId,this.password) ){
-      this.autenticato = true;
-      this.route.navigate(["welcome", this.userId]);
-    }else{
-      this.autenticato= false;
-    }
-
-    }
- }
+        if (err.status === 401) {
+          this.errorMsg = 'Username o password non validi';
+        } else if (err.status === 404) {
+          this.errorMsg = 'Utente non trovato';
+        } else {
+          this.errorMsg = 'Errore interno, riprova più tardi';
+        }
+      }
+    });
+  }
+}

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthorizationServiceService } from '../../services/authorization-service.service';
+import { AuthService } from '../../services/authorization-service.service';
 
 @Component({
   selector: 'app-logout',
@@ -8,10 +8,10 @@ import { AuthorizationServiceService } from '../../services/authorization-servic
 })
 export class LogoutComponent implements OnInit {
 
-  constructor(private BasicAuth: AuthorizationServiceService){}
+  constructor(private Auth: AuthService){}
 
   ngOnInit(): void {
-    this.BasicAuth.clearUser();
+    this.Auth.logout;
   }
 
 

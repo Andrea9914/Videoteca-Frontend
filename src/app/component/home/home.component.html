@@ -1,3 +1,13 @@
-<app-jumbotron [Titolo]="titolo" [SottoTitolo]="sottotitolo"></app-jumbotron>
-<div class="img"></div>
+<div class="home-container">
 
+  <div class="overlay">
+    <h1 class="welcome">Benvenuto nella Videoteca</h1>
+    <p class="subtitle">Accedi o registrati per continuare</p>
+
+    <div class="buttons">
+      <button (click)="goToLogin()" class="btn login-btn">Accedi</button>
+      <button (click)="goToRegister()" class="btn register-btn">Registrati</button>
+    </div>
+  </div>
+
+</div>

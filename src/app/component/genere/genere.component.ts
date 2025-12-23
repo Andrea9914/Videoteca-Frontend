@@ -19,8 +19,8 @@ export class GenereComponent implements OnInit {
 
   constructor(private generiService: GeneriService) {}
 
-  ngOnInit() {
-    this.loadGeneri();
+  ngOnInit() { this.loadGeneri() 
+
   }
 
   loadGeneri() {

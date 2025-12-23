@@ -1,37 +1,48 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { InterpretiService } from '../../services/interpreti.service';
 import { Interprete } from '../interprete/interprete.component';
-
-
 
 @Component({
   selector: 'app-new-interprete',
   templateUrl: './new-interprete.component.html',
-  styleUrl: './new-interprete.component.css'
+  styleUrls: ['./new-interprete.component.css']
 })
-export class NewInterpreteComponent implements OnInit {
-  Nome: string = '';
-  Congome: string= '' ;
-  interpreti?: Interprete[];
+export class NewInterpreteComponent {
 
-  constructor(private InterpreteService: InterpretiService){}
+  interpreteForm: FormGroup;
+  messaggio: string="";
 
-  ngOnInit(): void {
-
+  constructor(
+    private fb: FormBuilder,
+    private interpreteService: InterpretiService,
+    private router: Router
+  ) {
+    this.interpreteForm = this.fb.group({
+      nome: ['', Validators.required],
+      cognome: ['', Validators.required]
+    });
   }
-  nuovo() {
 
-   this.InterpreteService.NewI(this.Nome, this.Congome).subscribe({
-    next: (data) => {
-      this.interpreti = data;
-      console.log(data);
-    },
-    error: (e) => {
-      console.error('Errore durante la ricerca per nome:', e.message);
-    }
+onSubmit() {
+  if (this.interpreteForm.valid) {
+    const { nome, cognome } = this.interpreteForm.value;
 
-   });
-
+    this.interpreteService.createInterprete(nome, cognome)
+      .subscribe({
+        next: (res: any) => {
+          this.messaggio = res; // "Interprete creato"
+          this.interpreteForm.reset();
+        },
+        error: (err) => {
+          if (err.status === 400) {
+            this.messaggio = err.error;
+          } else {
+            this.messaggio = "Errore di comunicazione";
+          }
+        }
+      });
+  }
 }
-
 }

@@ -1,7 +1,8 @@
 import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from'@angular/router';
 
-import { AuthorizationServiceService } from './authorization-service.service';
+
 import { Injectable } from '@angular/core';
+import { AuthService } from './authorization-service.service';
 
 
 @Injectable({
@@ -9,15 +10,14 @@ import { Injectable } from '@angular/core';
 })
 
 export class RouteGuardService implements CanActivate{
- constructor(private BasicAuth: AuthorizationServiceService, private route: Router) { }
 
- canActivate(route: ActivatedRouteSnapshot,  state: RouterStateSnapshot){
+  constructor(private auth: AuthService, private router: Router) {}
 
- if (!this.BasicAuth.isLogged()) {
- this.route.navigate(['login']);
- return false;
- } else {
- return true;
- }
- }
+  canActivate(): boolean {
+    if (!this.auth.isLogged()) {
+      this.router.navigate(['login']);
+      return false;
+    }
+    return true;
+  }
 }

@@ -1,18 +1,42 @@
 <app-navigation></app-navigation>
-<div class="uno">
-<div class="container">
-  <h2>Aggiungi Interprete</h2>
-  <!-- Form con due campi di input di testo e un pulsante -->
-  <form id="contact-form">
-      <div>
+<div class="page-wrapper">
+  <div class="form-card">
+    <h2>Nuovo Interprete</h2>
 
-          <input type="text" id="Nome" [(ngModel)]="Nome" name="Nome"  placeholder="Inserisci Nome">
+    <form [formGroup]="interpreteForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <input
+          type="text"
+          id="nome"
+          class="form-control"
+          formControlName="nome"
+        />
+        <div *ngIf="interpreteForm.get('nome')?.invalid && interpreteForm.get('nome')?.touched"
+             class="error">
+          Il nome è obbligatorio
+        </div>
       </div>
-      <div>
 
-          <input type="text" id="Cognome" [(ngModel)]="Congome" name="Cognome"  placeholder="Inserisci Cognome">
+      <div class="form-group">
+        <label for="cognome">Cognome</label>
+        <input
+          type="text"
+          id="cognome"
+          class="form-control"
+          formControlName="cognome"
+        />
+        <div *ngIf="interpreteForm.get('cognome')?.invalid && interpreteForm.get('cognome')?.touched"
+             class="error">
+          Il cognome è obbligatorio
+        </div>
       </div>
-      <button type="submit" (click)="nuovo()">Invia</button>
-  </form>
-</div>
+
+      <button type="submit" [disabled]="interpreteForm.invalid">
+        Salva
+      </button>
+
+      <p class="message">{{ messaggio }}</p>
+    </form>
+  </div>
 </div>

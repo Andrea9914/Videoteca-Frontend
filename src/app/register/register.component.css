@@ -1,0 +1,62 @@
+.register-card {
+  width: 380px;
+  padding: 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  margin: 40px auto;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+
+.error {
+  color: #d60000;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.server-error {
+  background: #ffe1e1;
+  color: #b30000;
+  padding: 10px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  text-align: center;
+  border: 1px solid #ffbcbc;
+}
+
+.register-btn {
+  width: 100%;
+  padding: 12px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.register-btn:disabled {
+  background: #9ad7a0;
+  cursor: not-allowed;
+}
+
+.login-link {
+  margin-top: 15px;
+  text-align: center;
+}

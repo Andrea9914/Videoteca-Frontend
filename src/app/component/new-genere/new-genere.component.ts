@@ -5,22 +5,29 @@ import { Genere } from '../genere/genere.component';
 @Component({
   selector: 'app-new-genere',
   templateUrl: './new-genere.component.html',
-  styleUrl: './new-genere.component.css'
+  styleUrls: ['./new-genere.component.css']
 })
 export class NewGenereComponent {
 
-
-  generi?: Genere[];
   descrizione: string = '';
-  messaggio: string = "";
-
+  messaggio: string = '';
 
   constructor(private generiService: GeneriService) {}
 
-  ngOnInit() {
-    this.generiService.newGenere(this.descrizione)
-    this.messaggio = "Genere Aggiunto";
+  ngOnInit() {}
 
-  };
-
+ aggiungiGenere() {
+  this.generiService.newGenere(this.descrizione).subscribe({
+    next: (res: any) => {
+      this.messaggio = res; // "Genere creato"
+    },
+    error: (err) => {
+      if (err.status === 400) {
+        this.messaggio = err.error; // messaggio dal backend
+      } else {
+        this.messaggio = "Errore di comunicazione";
+      }
+    }
+  });
+}
 }
